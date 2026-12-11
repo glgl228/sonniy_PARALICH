@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Внимание, память и сон — интерактивный урок</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sr-only" href="#part-a">Перейти к содержанию</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand"><span class="moon" aria-hidden="true"></span> Внимание, память и сон</div>
+    <nav class="crumbs" aria-label="Навигация по частям">
+      <button type="button" data-goto="part-a">A · Регуляция сна</button>
+      <span class="sep">/</span>
+      <button type="button" data-goto="part-b">B · Память</button>
+      <span class="sep">/</span>
+      <button type="button" data-goto="part-c">C · Внимание</button>
+      <span class="sep">/</span>
+      <button type="button" data-goto="part-d">D · Патофизиология</button>
+      <span class="sep">/</span>
+      <button type="button" data-goto="part-e">E · Реанимация</button>
+      <span class="sep">/</span>
+      <button type="button" data-goto="glossary">Глоссарий</button>
+    </nav>
+    <div class="hint"><span class="kbd">1</span>–<span class="kbd">5</span> — части</div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">Интерактивный урок физиологии</div>
+    <h1>Внимание, память и сон</h1>
+    <p class="lead">Три раздела — три механики нервной системы: как мозг регулирует сон и меняет электрическую активность по стадиям, как информация проходит путь от сенсорного следа до долговременного навыка, и как внимание отбирает один поток из многих. Все модели на странице можно двигать руками и проверять на себе.</p>
+    <div class="chips">
+      <span class="chip"><b>Часть A</b> · два процесса, ЭЭГ, гипнограмма</span>
+      <span class="chip"><b>Часть B</b> · конвейер памяти, LTP, Эббингауз</span>
+      <span class="chip"><b>Часть C</b> · Струп, джетлаг, 7 интерактивов</span>
+      <span class="chip"><b>Часть D</b> · 9 клинических моделей, 3D</span>
+      <span class="chip"><b>Часть E</b> · 3 мини-игры и генератор отмазок</span>
+    </div>
+  </div>
+
+  <!-- =================== PART A =================== -->
+  <section class="part" id="part-a">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="eyebrow">Часть A</div>
+        <h2>Регуляция сна: модель двух процессов и стадии по ЭЭГ</h2>
+        <p class="lead">Склонность ко сну в любой момент суток — не одна кривая, а наложение двух независимых процессов. Ниже их можно развести и сложить в реальном времени, а затем посмотреть, как меняется электрическая активность мозга за ночь.</p>
+      </div>
+
+      <div class="card">
+        <h3>Модель двух процессов (Борбели)</h3>
+        <p class="sub">Процесс S — гомеостатическое давление сна. Процесс C — циркадный ритм.</p>
+        <div class="split wide-right">
+          <div class="interactive">
+            <div class="field">
+              <label for="a-time">Время суток <output id="a-time-out">23:00</output></label>
+              <input type="range" id="a-time" min="0" max="23.75" step="0.25" value="23">
+            </div>
+            <div class="field">
+              <label for="a-awake">Часов без сна <output id="a-awake-out">16 ч</output></label>
+              <input type="range" id="a-awake" min="0" max="40" step="0.5" value="16">
+            </div>
+            <div class="gauge-wrap" style="margin-bottom:14px">
+              <div class="gauge-val">
+                <b id="a-prop-val">—</b>
+                <span id="a-prop-word">склонность уснуть прямо сейчас</span>
+              </div>
+              <div class="meter warm"><i id="a-prop-bar"></i></div>
+              <div class="scale"><span>бодр</span><span>сонливо</span><span>неудержимо</span></div>
+            </div>
+            <div class="row">
+              <button type="button" class="btn" id="a-sleep">Лечь спать</button>
+              <button type="button" class="btn ghost small" id="a-reset">Сброс</button>
+            </div>
+            <p class="kicker" id="a-msg" style="margin:10px 0 0">Часы идут, сон не наступал.</p>
+          </div>
+          <div>
+            <div class="canvas-box interactive">
+              <canvas id="a-curves" height="300" role="img" aria-label="График процессов S и C за сутки"></canvas>
+            </div>
+            <div class="legend">
+              <span><i style="background:#ffc07a"></i>S — давление сна</span>
+              <span><i style="background:#7be0d2"></i>C — циркадный ритм</span>
+              <span><i style="background:#a58bff;opacity:.7"></i>итоговая склонность</span>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top:16px">Процесс S нарастает во время бодрствования: в мозге накапливается аденозин — побочный продукт расхода АТФ нейронами. Аденозин тормозит возбуждающие нейроны через A1-рецепторы. Во сне давление спадает. Процесс C задаёт супрахиазматическое ядро гипоталамуса (SCN) — «главные часы» организма. Они синхронизируются светом через сетчатку: сигнал несут меланопсин-содержащие ганглиозные клетки. Ритм C колеблется с периодом около 24 часов независимо от того, спал человек или нет.</p>
+        <p>Склонность ко сну в каждый момент — комбинация высокого S и низкого C (ночь) или наоборот (день). Отсюда и небольшой провал циркадной кривой около 13–15 часов: сонливость после обеда возникает даже у того, кто нормально выспался ночью.</p>
+        <div class="note">Подвигайте «время суток» и «часов без сна» по отдельности. Например, поставьте 14:00 при 6 часах без сна, а затем 14:00 при 20 часах без сна — разница в склонности ко сну будет большой, хотя циркадная кривая одна и та же.</div>
+      </div>
+
+      <div class="card">
+        <h3>Стадии сна и ЭЭГ</h3>
+        <p class="sub">Ночь идёт циклами по ~90 минут, 4–6 циклов. Состав стадий меняется: дельта-сон (N3) преобладает в первой половине ночи, доля REM нарастает к утру.</p>
+        <ul class="deflist">
+          <li><b>Бодрствование, глаза открыты</b> — бета-ритм ЭЭГ: быстрый, низкоамплитудный, десинхронизированный.</li>
+          <li><b>Бодрствование расслабленное, глаза закрыты</b> — альфа-ритм.</li>
+          <li><b>N1, дремота</b> — тета-ритм, переход от альфа к более медленным волнам, лёгкое засыпание; возможны гипнагогические подёргивания.</li>
+          <li><b>N2</b> — тета-фон плюс сонные веретёна (короткие вспышки ритмичной активности ~12–14 Гц) и К-комплексы (резкие высокоамплитудные отдельные волны). Именно они отличают N2 от остальных стадий.</li>
+          <li><b>N3, глубокий медленноволновой сон</b> — дельта-волны: медленные и высокоамплитудные. Из этой стадии труднее всего разбудить; с ней связаны ночное недержание, снохождение и ночные кошмары у детей.</li>
+          <li><b>REM, «парадоксальный сон»</b> — ЭЭГ похожа на бодрствование (быстрая, низкоамплитудная), но есть быстрые движения глаз и мышечная атония: почти полное отключение тонуса скелетных мышц, кроме дыхательных и глазных. Это защитный механизм, который не даёт физически разыгрывать сновидения; обеспечивается нисходящим торможением от ствола мозга, в основном глицинергическим и ГАМК-ергическим. Сновидения наиболее яркие и сюжетные именно в REM.</li>
+        </ul>
+      </div>
+
+      <div class="card interactive">
+        <h3>Гипнограмма ночи</h3>
+        <p class="sub">Нажмите на любую точку шкалы — покажу паттерн ЭЭГ, тонус мышц и движения глаз в этот момент.</p>
+        <div class="canvas-box" style="padding:8px 8px 4px">
+          <canvas id="a-hypno" height="260" tabindex="0" role="img" aria-label="Гипнограмма с 00:00 до 07:00. Нажимайте или используйте стрелки влево и вправо"></canvas>
+        </div>
+        <div class="canvas-box" style="margin-top:10px;padding:8px 8px 4px">
+          <canvas id="a-eeg" height="150" role="img" aria-label="Паттерн ЭЭГ выбранной стадии"></canvas>
+        </div>
+        <div class="readout">
+          <div class="box">
+            <h5>Стадия</h5>
+            <div class="big" id="a-stage-name">—</div>
+            <div class="kicker" style="margin:2px 0 0" id="a-stage-time">—</div>
+          </div>
+          <div class="box">
+            <h5>Мышечный тонус</h5>
+            <div class="tone">
+              <div class="bar"><i id="a-tone-bar"></i></div>
+              <div class="num" id="a-tone-num">—</div>
+            </div>
+            <div class="kicker" style="margin:6px 0 0" id="a-tone-text">—</div>
+          </div>
+          <div class="box">
+            <h5>Движения глаз</h5>
+            <div class="canvas-box" style="padding:2px;background:#08131a">
+              <canvas id="a-eyes" height="46" role="img" aria-label="Индикатор движений глаз"></canvas>
+            </div>
+            <div class="kicker" style="margin:6px 0 0" id="a-eyes-text">—</div>
+          </div>
+        </div>
+        <div class="note">Проверьте пары: <b>N3</b> — дельта-волны и высокий тонус; <b>REM</b> — ЭЭГ как при бодрствовании, почти нулевой тонус и быстрые хаотичные движения глаз. В N1 глазные яблоки двигаются медленно и плавно, в N2 и N3 движений нет.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== PART B =================== -->
+  <section class="part" id="part-b">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="eyebrow">Часть B</div>
+        <h2>Память: от сенсорной до долговременной, консолидация</h2>
+        <p class="lead">Информация проходит три хранилища, и на каждом переходе есть сито: что-то теряется. Дальше — как синапс закрепляет след, как память переезжает из гиппокампа в кору и почему повторения по расписанию работают лучше зубрёжки.</p>
+      </div>
+
+      <div class="card">
+        <h3>Многокомпонентная модель памяти (Аткинсон — Шифрин)</h3>
+        <p class="sub">Конвейер с потерями: сенсорная память → рабочая память → долговременная память.</p>
+        <div class="split">
+          <div>
+            <p><b>Сенсорная память</b> живёт доли секунды: иконическая зрительная — около 0,5 с, эхоическая слуховая — 2–4 с. Объём огромный, но след почти мгновенно стирается, если к нему не привлечено внимание.</p>
+            <p><b>Кратковременная и рабочая память</b> ограничена по ёмкости (классическая оценка Миллера — «7 ± 2» элемента; современные уточнения ближе к 4 ± 1 для несвязанных единиц) и по времени: без повторения — секунды, порядка 15–30 с.</p>
+            <p><b>Долговременная память</b> практически неограничена по объёму и длительности (потенциально на всю жизнь), но требует консолидации, чтобы информация туда попала и закрепилась.</p>
+            <div class="note amber">Нажмите «Показать набор». Девять слов на мгновение появятся в сенсорной строке, затем попадут в рабочую память. У каждого элемента идёт свой таймер: не нажали «Повторить» — элемент гаснет. Три повторения открывают «Закрепить» — и слово уходит в долговременную память. Вместимость рабочей памяти здесь жёсткая: 7 слотов, не резиновые.</div>
+            <div class="row interactive" style="margin-top:14px">
+              <button type="button" class="btn" id="b-show">Показать набор</button>
+              <button type="button" class="btn ghost small" id="b-clear">Очистить</button>
+            </div>
+            <p class="kicker" id="b-msg" style="margin:10px 0 0">Набор ещё не показан.</p>
+          </div>
+          <div>
+            <div class="conveyor interactive">
+              <div class="stage-col">
+                <h5>Сенсорная <em id="b-sens-count">0</em></h5>
+                <div id="b-sensory" class="tokens"><span class="empty">пусто</span></div>
+                <div class="sieve" aria-hidden="true"></div>
+                <div class="kicker" style="margin:0">сито внимания</div>
+              </div>
+              <div class="stage-col">
+                <h5>Рабочая <em id="b-wm-count">0 / 7</em></h5>
+                <div id="b-wm" class="stack"><span class="empty">пусто</span></div>
+                <div class="sieve" aria-hidden="true"></div>
+                <div class="kicker" style="margin:0">сито повторения</div>
+              </div>
+              <div class="stage-col">
+                <h5>Долговременная <em id="b-ltm-count">0</em></h5>
+                <div id="b-ltm" class="ltm-list"><span class="empty">пусто</span></div>
+                <div class="kicker" style="margin-top:auto">потеряно элементов: <b id="b-lost">0</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Виды долговременной памяти</h3>
+        <div class="tree">
+          <div class="node">
+            <h5>Декларативная (эксплицитная)</h5>
+            <p style="font-size:13.5px;color:#b9c8e2;margin:0 0 8px">Осознанно воспроизводимая память.</p>
+            <div class="node sub" style="margin-bottom:8px">
+              <h5 style="font-size:13px">Эпизодическая</h5>
+              <p style="margin:0;font-size:13px;color:#b9c8e2">Личные события, привязанные к месту и времени.</p>
+            </div>
+            <div class="node sub">
+              <h5 style="font-size:13px">Семантическая</h5>
+              <p style="margin:0;font-size:13px;color:#b9c8e2">Факты и знания вне контекста получения: «Париж — столица Франции» — без привязки к тому, когда вы это узнали.</p>
+            </div>
+          </div>
+          <div class="node">
+            <h5>Недекларативная (имплицитная)</h5>
+            <p style="font-size:13.5px;color:#b9c8e2;margin:0 0 8px">Неосознаваемая память.</p>
+            <ul>
+              <li><b>Процедурная</b> — навыки и привычки: езда на велосипеде.</li>
+              <li><b>Прайминг</b> — влияние предшествующего стимула на реакцию.</li>
+              <li><b>Классическое обусловливание</b> — связь нейтрального стимула с подкреплением.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Консолидация и LTP</h3>
+        <h4>Синаптическая консолидация — часы</h4>
+        <p style="margin-top:6px">Повторная или достаточно сильная стимуляция синапса вызывает долговременную потенциацию (LTP): через NMDA-рецепторы входит кальций, и в итоге в постсинаптическую мембрану встраиваются дополнительные AMPA-рецепторы. Синапс становится физически более «отзывчивым». Это и есть правило Хебба: «нейроны, которые возбуждаются вместе, связываются вместе».</p>
+        <div class="split wide-right">
+          <div class="interactive">
+            <div class="field">
+              <label for="b-ltp-btn">Синапс</label>
+              <button type="button" class="btn" id="b-ltp-btn">Стимулировать синапс</button>
+            </div>
+            <div class="gauge-wrap" style="margin-bottom:12px">
+              <div class="gauge-val"><b id="b-ltp-val">0%</b><span>сила связи</span></div>
+              <div class="meter warm"><i id="b-ltp-bar"></i></div>
+              <div class="scale"><span>слабая</span><span>консолидирована</span></div>
+            </div>
+            <p class="kicker" id="b-ltp-state" style="margin:0">Синапс в покое. Одиночная стимуляция даёт кратковременное усиление, которое затухает.</p>
+            <p class="kicker" style="margin:8px 0 0">Стимуляций подряд: <b id="b-ltp-hits">0</b></p>
+          </div>
+          <div>
+            <div class="canvas-box interactive">
+              <canvas id="b-ltp" height="230" role="img" aria-label="Два нейрона и синаптическая связь"></canvas>
+            </div>
+            <div class="legend"><span><i style="background:#a58bff"></i>сила синапса = толщина и яркость связи</span></div>
+          </div>
+        </div>
+
+        <h4 style="margin-top:24px">Системная консолидация — недели и месяцы</h4>
+        <p style="margin-top:6px">Память постепенно «переносится» из гиппокампа в кору больших полушарий. Гиппокамп первично необходим для извлечения свежих воспоминаний, но со временем многие виды памяти становятся независимы от него. Отсюда классическая клиническая картина: повреждение гиппокампа чаще нарушает недавние воспоминания сильнее, чем очень старые.</p>
+        <div class="interactive">
+          <div class="field" style="margin-top:14px">
+            <label for="b-weeks">Симулированное время после события <output id="b-weeks-out">0 недель</output></label>
+            <input type="range" id="b-weeks" min="0" max="24" step="1" value="0">
+          </div>
+          <div class="migration">
+            <div class="organ"><b>Гиппокамп</b><span id="b-hippo-dep">зависимость 100%</span></div>
+            <div class="track"><div class="fill" id="b-mig-fill"></div><div class="dot" id="b-mig-dot"></div></div>
+            <div class="organ"><b>Кора</b><span id="b-cortex-dep">след 0%</span></div>
+          </div>
+          <p class="kicker" id="b-mig-msg" style="margin:8px 0 0">След памяти ещё целиком опирается на гиппокамп.</p>
+        </div>
+
+        <div class="note">Медленноволновой сон (N3) способствует закреплению декларативной памяти; предполагаемый механизм — повторное «проигрывание», реактивация дневных паттернов нейронной активности. REM-сон чаще связывают с консолидацией процедурной и эмоциональной памяти. Связка с частью A: без достаточного N3 выученное за день закрепляется хуже.</div>
+      </div>
+
+      <div class="card">
+        <h3>Кривая забывания Эббингауза</h3>
+        <p class="sub">Повторение не просто возвращает кривую на 100%: оно делает её наклон более пологим. Чем позже и чаще повторения, тем ближе кривая к горизонтали.</p>
+        <div class="canvas-box interactive">
+          <canvas id="b-ebb" height="280" role="img" aria-label="Кривая удержания материала по времени"></canvas>
+        </div>
+        <div class="split" style="margin-top:14px">
+          <div class="interactive">
+            <div class="field">
+              <label for="b-eb-time">Текущий день <output id="b-eb-time-out">0</output></label>
+              <input type="range" id="b-eb-time" min="0" max="30" step="0.5" value="0">
+            </div>
+            <div class="row">
+              <button type="button" class="btn" id="b-eb-rep">Повторить материал</button>
+              <button type="button" class="btn ghost small" id="b-eb-reset">Сброс</button>
+            </div>
+            <p class="kicker" id="b-eb-msg" style="margin:10px 0 0">Повторений ещё не было: кривая падает быстро.</p>
+          </div>
+          <div>
+            <p class="kicker" style="margin:0 0 6px">Повторения</p>
+            <div class="tokens" id="b-eb-reps"><span class="empty">пока нет</span></div>
+            <p class="kicker" style="margin:12px 0 0">Удержание в выбранный день: <b id="b-eb-ret">100%</b></p>
+          </div>
+        </div>
+        <div class="note amber">Практический вывод для подготовки к экзаменам: несколько повторений, разнесённых во времени, держат материал высоко. Одна длинная зубрёжка даёт крутое падение уже к следующему дню.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== PART C =================== -->
+  <section class="part" id="part-c">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="eyebrow">Часть C</div>
+        <h2>Внимание: избирательное, устойчивое, разделённое</h2>
+        <p class="lead">Внимание — не прожектор, который освещает всё сразу, а фильтр с очередью. Семь интерактивов ниже показывают его ограничения на ваших собственных реакциях и ошибках.</p>
+      </div>
+
+      <div class="card">
+        <h3>Три режима внимания</h3>
+        <ul class="deflist">
+          <li><b>Избирательное внимание</b> — способность выделить нужный сигнал на фоне помех. «Эффект вечеринки»: в шумной комнате вы слышите своё имя, даже не следя сознательно за остальным разговором.</li>
+          <li><b>Устойчивое внимание (бдительность)</b> — способность долго удерживать концентрацию на монотонной задаче. Естественно снижается со временем — эффект снижения бдительности.</li>
+          <li><b>Разделённое внимание</b> — попытка следить за несколькими задачами одновременно. Физиологически ограничено: это не истинная параллельность, а быстрое переключение с потерями эффективности на каждом переключении.</li>
+        </ul>
+        <p style="margin-top:12px"><b>Ретикулярная активирующая система (РАС)</b> ствола мозга отвечает за общий уровень бодрствования и готовности коры воспринимать информацию. Таламус выполняет роль «фильтра-прожектора» (гипотеза Крика), пропуская в кору только отобранные сенсорные потоки.</p>
+      </div>
+
+      <!-- 1. STROOP -->
+      <div class="card">
+        <h3>1. Тест Струпа с замером реакции</h3>
+        <p class="sub">Нажимайте кнопку цвета, которым напечатано слово. Читать слово не нужно — нужно назвать цвет чернил. Время меряется от показа стимула до вашего клика.</p>
+        <div class="split">
+          <div class="interactive">
+            <div class="stroop-stim" id="c-stroop-stim">—</div>
+            <div class="stroop-btns" id="c-stroop-btns">
+              <button type="button" data-color="red" style="color:#ff8195">Красный</button>
+              <button type="button" data-color="blue" style="color:#7be0d2">Синий</button>
+              <button type="button" data-color="green" style="color:#5fd6a4">Зелёный</button>
+              <button type="button" data-color="yellow" style="color:#ffcf7a">Жёлтый</button>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <button type="button" class="btn" id="c-stroop-start">Начать тест</button>
+              <span class="kicker" id="c-stroop-progress">0 / 24</span>
+            </div>
+            <p class="kicker" id="c-stroop-feedback" style="margin:8px 0 0;min-height:20px">Проб ещё не было.</p>
+          </div>
+          <div>
+            <div class="stats">
+              <div class="stat"><span>Конгруэнтные, мс</span><b id="c-stroop-con">—</b></div>
+              <div class="stat"><span>Неконгруэнтные, мс</span><b id="c-stroop-inc">—</b></div>
+              <div class="stat"><span>Ошибки</span><b id="c-stroop-err">—</b></div>
+            </div>
+            <p class="kicker" style="margin:12px 0 0">Эффект Струпа: <b id="c-stroop-effect">—</b></p>
+            <div class="note" style="margin-top:14px">На неконгруэнтных пробах (слово «КРАСНЫЙ» синими чернилами) мозг автоматически читает слово, и его нужно подавить. Реакция замедляется, ошибок больше. Это самый надёжный демонстрационный эффект интерференции в психологии внимания.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. JETLAG -->
+      <div class="card">
+        <h3>2. Джетлаг-симулятор</h3>
+        <p class="sub">Внутренние часы сдвигаются мгновенно, а местное освещение остаётся прежним. Пока кривые не совпадут, организм живёт в рассогласовании.</p>
+        <div class="split wide-right">
+          <div class="interactive">
+            <div class="field">
+              <label for="c-jet-off">Сдвиг часового пояса <output id="c-jet-off-out">+3 ч</output></label>
+              <input type="range" id="c-jet-off" min="-8" max="8" step="1" value="3">
+            </div>
+            <div class="gauge-wrap" style="margin-bottom:12px">
+              <div class="gauge-val"><b id="c-jet-days">—</b><span>дней адаптации (оценка)</span></div>
+              <div class="scale" style="margin:0">примерно сутки на каждый час сдвига</div>
+            </div>
+            <div class="row">
+              <button type="button" class="btn" id="c-jet-run">Дни адаптации</button>
+              <button type="button" class="btn ghost small" id="c-jet-reset">Сброс</button>
+            </div>
+            <p class="kicker" id="c-jet-msg" style="margin:10px 0 0">Часовой пояс не менялся.</p>
+          </div>
+          <div>
+            <div class="canvas-box interactive">
+              <canvas id="c-jet" height="280" role="img" aria-label="Циркадная кривая и местное освещение при сдвиге пояса"></canvas>
+            </div>
+            <div class="legend">
+              <span><i style="background:#7be0d2"></i>внутренние часы (SCN)</span>
+              <span><i style="background:#8e9bb5"></i>ритм по местному времени</span>
+              <span><i style="background:#1a2547;height:9px"></i>ночь</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. SLEEP DEBT -->
+      <div class="card">
+        <h3>3. Долг сна, накопленным итогом</h3>
+        <p class="sub">Семь ночей подряд. Недосып добавляет долг полностью, а избыток сна возвращает его лишь частично — поэтому долг накапливается быстрее, чем отдаётся.</p>
+        <div class="split">
+          <div class="interactive" id="c-debt-controls">
+            <div id="c-debt-sliders" class="stack"></div>
+            <div class="row" style="margin-top:12px">
+              <button type="button" class="btn ghost small" id="c-debt-reset">Сброс к 8 ч</button>
+            </div>
+          </div>
+          <div>
+            <div class="gauge-wrap" style="margin-bottom:12px">
+              <div class="gauge-val"><b id="c-debt-total">0 ч</b><span>накопленный долг сна</span></div>
+              <div class="meter warm"><i id="c-debt-bar"></i></div>
+              <div class="scale"><span>0</span><span>20 ч и больше</span></div>
+            </div>
+            <div class="canvas-box interactive">
+              <canvas id="c-debt-chart" height="190" role="img" aria-label="Столбцы сна по дням и накопленный долг"></canvas>
+            </div>
+            <p class="kicker" id="c-debt-msg" style="margin:10px 0 0">Введите часы сна за каждый из семи дней.</p>
+          </div>
+        </div>
+        <div class="note">Здесь упрощённая учебная модель: реальный баланс сна сложнее, здесь важна сама асимметрия — долг копится быстро, а возвращается медленно, и одной «отсыпной» ночью его обычно не закрыть.</div>
+      </div>
+
+      <!-- 4. DIGIT SPAN -->
+      <div class="card">
+        <h3>4. Тест объёма рабочей памяти (digit span)</h3>
+        <p class="sub">Цифры показываются по одной, затем вы вводите последовательность по памяти. С каждой удачной попыткой длина растёт на одну цифру.</p>
+        <div class="split">
+          <div class="interactive">
+            <div class="canvas-box" style="padding:6px">
+              <div class="digit" id="c-digit-show">—</div>
+            </div>
+            <div class="input-line">
+              <input type="text" id="c-digit-input" inputmode="numeric" autocomplete="off" placeholder="Введите цифры" aria-label="Введите запомненные цифры" disabled>
+              <button type="button" class="btn" id="c-digit-check" disabled>Проверить</button>
+              <button type="button" class="btn ghost small" id="c-digit-start">Начать</button>
+            </div>
+            <p class="kicker" id="c-digit-msg" style="margin:10px 0 0">Нажмите «Начать». Первая длина — 3 цифры.</p>
+          </div>
+          <div>
+            <div class="stats" style="grid-template-columns:1fr 1fr">
+              <div class="stat"><span>Текущая длина</span><b id="c-digit-level">3</b></div>
+              <div class="stat"><span>Лучший результат</span><b id="c-digit-best">—</b></div>
+            </div>
+            <div class="note" style="margin-top:14px">Это учебная демонстрация общей закономерности, а не медицинская диагностика. Классическая оценка Миллера — «7 ± 2»; современные данные для несвязанных единиц ближе к 4 ± 1, и ваш результат может лежать ниже семи без всякой патологии.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. EEG QUIZ -->
+      <div class="card">
+        <h3>5. Мини-квиз: узнай стадию по ЭЭГ</h3>
+        <p class="sub">Паттерн показывается без подписи, как в части A. Выберите стадию — сразу получите разбор.</p>
+        <div class="split">
+          <div class="interactive">
+            <div class="canvas-box"><canvas id="c-quiz-eeg" height="150" role="img" aria-label="Паттерн ЭЭГ для определения стадии"></canvas></div>
+            <p class="kicker" id="c-quiz-title" style="margin:8px 0 0">Вопрос 1 из 5</p>
+          </div>
+          <div>
+            <div class="quiz-opts" id="c-quiz-opts">
+              <button type="button" data-stage="W">Бодрствование (бета)</button>
+              <button type="button" data-stage="N1">N1 (тета)</button>
+              <button type="button" data-stage="N2">N2 (веретёна и К-комплексы)</button>
+              <button type="button" data-stage="N3">N3 (дельта)</button>
+              <button type="button" data-stage="REM">REM (как бодрствование)</button>
+            </div>
+            <p class="kicker" id="c-quiz-feedback" style="margin:12px 0 0;min-height:44px">Выберите вариант.</p>
+            <button type="button" class="btn ghost small" id="c-quiz-next" style="margin-top:8px">Следующий вопрос</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. COCKTAIL PARTY -->
+      <div class="card">
+        <h3>6. «Эффект вечеринки» — визуальная метафора без звука</h3>
+        <p class="sub">Два «разговора» бегут одновременно и перекрываются. Выберите один — он станет ярким, второй останется на экране, но потускнеет: внимание подавляет нерелевантный поток, не убирая его физически.</p>
+        <div class="streams interactive" id="c-streams" data-listen="both">
+          <div class="label l1">поток A · синий &nbsp;·&nbsp; поток B · коралловый</div>
+          <div class="stream a" aria-hidden="true"><span>вчера на кафедре обсуждали новый график зачётов и перенос семинара на четверг</span><span>вчера на кафедре обсуждали новый график зачётов и перенос семинара на четверг</span></div>
+          <div class="stream b" aria-hidden="true"><span>слышишь своё имя в шумной комнате даже когда не слушаешь общий разговор</span><span>слышишь своё имя в шумной комнате даже когда не слушаешь общий разговор</span></div>
+          <div class="mask" aria-hidden="true"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button type="button" class="btn" id="c-stream-a">Слушать синий</button>
+          <button type="button" class="btn" id="c-stream-b" style="background:linear-gradient(180deg,#ffc3b5,#ff9f8e);border-color:#ffb3a4">Слушать коралловый</button>
+          <button type="button" class="btn ghost small" id="c-stream-both">Оба сразу</button>
+        </div>
+        <div class="note" style="margin-top:14px">Звука на странице нет: слуховой поток заменён визуальным. Выбранный поток не исчезает из поля зрения — он именно подавляется, как нерелевантный канал при избирательном внимании.</div>
+      </div>
+
+      <!-- 7. DIVIDED ATTENTION -->
+      <div class="card">
+        <h3>7. Разделённое внимание — честная проверка на себе</h3>
+        <p class="sub">Сначала каждая задача отдельно, затем обе вместе. Так видно цену переключения, а не абстрактное утверждение о ней.</p>
+        <div class="interactive">
+          <div class="arena">
+            <div class="pad" id="c-pad-circle">
+              <h6>Круги — успеть кликнуть</h6>
+              <span class="hintline">клик по кругу = попадание</span>
+            </div>
+            <div class="pad" id="c-pad-tri">
+              <h6>Треугольники — считать</h6>
+              <span class="hintline">считайте все появившиеся</span>
+            </div>
+          </div>
+          <div class="phase" style="margin-top:10px">
+            <span class="tag" id="c-arena-phase">Ожидание</span>
+            <span>Круги: <b id="c-arena-hits">0</b> · Треугольники: <b id="c-arena-tris">0</b> · Время: <b id="c-arena-time">—</b></span>
+          </div>
+          <div class="input-line">
+            <input type="text" id="c-arena-count" inputmode="numeric" placeholder="Сколько треугольников?" aria-label="Сколько треугольников вы насчитали" style="max-width:260px">
+            <button type="button" class="btn" id="c-arena-next">Начать: только круги</button>
+            <button type="button" class="btn ghost small" id="c-arena-reset">Сброс</button>
+          </div>
+          <p class="kicker" id="c-arena-msg" style="margin:10px 0 0">Три раунда по 15 секунд.</p>
+                        <div class="table-wrap">
+                <div class="results" id="c-arena-results">
+                  <div class="rrow head"><span>Сессия</span><span>Круги</span><span>Треугольники</span></div>
+                </div>
+              </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Часть C готова</h3>
+        <p class="sub">Что реализовано в этом разделе:</p>
+        <ul class="deflist">
+          <li>Тест Струпа с настоящим замером времени реакции через <code>performance.now()</code>, отдельные средние по конгруэнтным и неконгруэнтным пробам и подсчёт ошибок.</li>
+          <li>Джетлаг-симулятор: сдвиг циркадной кривой, местное освещение без сдвига, оценка дней адаптации и анимация подстройки.</li>
+          <li>Банк сна на 7 дней: накопление долга и частичная отдача.</li>
+          <li>Digit span с ростом длины последовательности и фиксацией лучшего результата.</li>
+          <li>Квиз по ЭЭГ с разбором каждого ответа.</li>
+          <li>«Эффект вечеринки» без звука: два визуальных потока и подавление нерелевантного.</li>
+          <li>Разделённое внимание: обе задачи по отдельности и вместе, с таблицей результатов.</li>
+          <li>Глоссарий, хлебные крошки, хоткеи 1–3 и печатная версия без интерактива.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== PART D =================== -->
+  <section class="part" id="part-d">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="eyebrow">Часть D</div>
+        <h2>Углублённая клиническая патофизиология</h2>
+        <p class="lead">Девять клинических моделей на стыке сна, памяти и внимания. В каждой карточке — интерактивная 3D-сцена на 2D-canvas (морфология, тракты, перфузия), живая осциллограмма, шкала стадии патогенеза, сравнительная таблица «норма vs патология» и академический разбор в четырёх блоках.</p>
+        <p class="lead" style="margin-top:6px;color:#8ea3c7">Крутите сцену мышью или пальцем, меняйте ракурс пресетами, тяните шкалу стадии от 0% до 100% и смотрите, как меняются объём структур, плотность импульсов и ритм ЭЭГ.</p>
+      </div>
+
+      <div class="subtabs" role="tablist" aria-label="Подразделы части D">
+        <button type="button" role="tab" data-dtab="d1" aria-selected="true">D1 · Сон</button>
+        <button type="button" role="tab" data-dtab="d2" aria-selected="false">D2 · Память</button>
+        <button type="button" role="tab" data-dtab="d3" aria-selected="false">D3 · Внимание</button>
+      </div>
+
+      <div class="dgroup active" id="d1" role="tabpanel">
+
+        <!-- D1-1 FFI -->
+        <article class="card path-card" data-model="ffi">
+          <div class="path-head">
+            <div>
+              <div class="eyebrow">D1 · Сон · модель 1</div>
+              <h3>Фатальная семейная бессонница</h3>
+              <p class="kicker">Прионная дегенерация MD/AV ядер таламуса и распад таламокортикальных петель</p>
+            </div>
+            <span class="tag amber">PRNP D178N · 129M</span>
+          </div>
+          <p class="kicker" style="margin:2px 0 10px">3D: медиодорсальное и передневентральное ядра таламуса · ретикулярное ядро (TRN) · нижние оливы · таламокортикальные петли к префронтальной и поясной коре</p>
+          <div class="stage-grid">
+            <div>
+              <div class="v-toolbar">
+                <div class="seg" data-role="modes">
+                  <button type="button" data-mode="morph" class="on">Морфология</button>
+                  <button type="button" data-mode="tract">Тракты</button>
+                  <button type="button" data-mode="vasc">Перфузия</button>
+                </div>
+                <div class="seg" data-role="presets">
+                  <button type="button" data-preset="sag">Сагиттальный</button>
+                  <button type="button" data-preset="ax">Аксиальный</button>
+                  <button type="button" data-preset="front">Фронтальный</button>
+                </div>
+              </div>
+              <div class="viewer"><canvas class="v-canvas" height="320" aria-label="3D-модель: фатальная семейная бессонница"></canvas></div>
+              <div class="field">
+                <label>Стадия процесса <output>0%</output></label>
+                <input type="range" class="v-progress" min="0" max="100" step="1" value="0">
+              </div>
+              <div class="row">
+                <button type="button" class="btn small v-play">Анимировать прогрессирование</button>
+                <span class="tag v-stage">норма</span>
+              </div>
+              <p class="play-note">Тяните сцену мышью или пальцем · колесо — масштаб</p>
+            </div>
+            <div>
+              <div class="canvas-box"><canvas class="v-eeg" height="120" aria-label="ЭЭГ при фатальной семейной бессоннице"></canvas></div>
+              <div class="v-metrics">
+                <div class="stat"><span>Объём MD/AV</span><b data-metric="vol">100%</b></div>
+                <div class="stat"><span>Импульсы</span><b data-metric="pulse">—</b></div>
+                <div class="stat"><span>Ритм</span><b data-metric="rhythm">веретёна</b></div>
+              </div>
+              <p class="kicker" style="margin-top:10px">ЭЭГ: веретёна N2 и К-комплексы исчезают, NREM дезорганизуется; на ФДГ-ПЭТ — глубокий гипометаболизм таламуса и поясной извилины.</p>
+            </div>
+          </div>
+          <div class="compare">
+            <table>
+              <thead><tr><th>Параметр</th><th>Физиологическая норма</th><th>Патофизиология</th></tr></thead>
+              <tbody>
+                <tr><th>Структура</th><td>TRN образует ГАМК-ергическую капсулу таламуса; MD и AV-ядра связаны с префронтальной и поясной корой; нижние оливы интактны.</td><td>Селективная гибель 80–95% нейронов MD и AV, атрофия таламуса, обрыв таламокортикальных петель; спонгиозная вакуолизация минимальна.</td></tr>
+                <tr><th>Нейрохимия</th><td>ГАМК и глутамат в балансе; низкопороговые кальциевые каналы T-типа (Ca<sub>v</sub>3.1) дают burst-режим TRN и веретёна.</td><td>PrP<sup>C</sup> → PrP<sup>Sc</sup> (β-листы), стресс ЭР, митохондриальная дисфункция, активация микроглии и реактивный астроглиоз; падение ГАМК-торможения.</td></tr>
+                <tr><th>Электрофизиология</th><td>Сонные веретёна 12–14 Гц в N2, дельта-осцилляции N3, стабильный цикл сна.</td><td>Полная редукция веретён и К-комплексов, дезорганизация NREM, фрагментированный REM с утратой мышечной атонии.</td></tr>
+                <tr><th>МРТ / ПЭТ</th><td>Нормальный объём и метаболизм таламуса.</td><td>ФДГ-ПЭТ: гипометаболизм таламуса и поясной извилины; МРТ — атрофия таламуса на поздних стадиях.</td></tr>
+                <tr><th>Клиника</th><td>Сон 7–9 ч, стабильные температура, АД и ЧСС.</td><td>Инсомния, вегетативный шторм (тахикардия, злокачественная гипертензия, гипергидроз, гипертермия), онейроидный делирий, атаксия; летальный исход через 7–18 месяцев.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="acad">
+            <section><h4>Анатомия и гистология в норме</h4><p>Таламус — диэнцефальный интегратор сенсорных и лимбических потоков. ГАМК-ергические нейроны ретикулярного ядра (TRN) обволакивают его капсулой: при снижении холинергического и аминергического драйва ствола они переходят из тонического режима в осцилляторный burst-режим за счёт каналов T-типа Ca<sub>v</sub>3.1.</p><p>Этот режим генерирует сонные веретёна 12–14 Гц, закрывающие сенсорный вход в кору (N2), и запускает переход к дельта-осцилляциям (N3). MD-ядро дополнительно тормозит симпатические центры гипоталамуса.</p></section>
+            <section><h4>Этиология и молекулярный патогенез</h4><p>Аутосомно-доминантная точечная мутация PRNP (D178N) в цис-положении с полиморфизмом метионина в 129-м кодоне (129M). Нормальный клеточный прион PrP<sup>C</sup> (α-спирали) конформационно переходит в протеазорезистентный PrP<sup>Sc</sup> (β-складчатые листы).</p><p>Накопление PrP<sup>Sc</sup> вызывает стресс эндоплазматического ретикулума, митохондриальную дисфункцию, активацию микроглии и астроглиоз, затем селективный апоптоз нейронов MD и AV.</p></section>
+            <section><h4>Системная патофизиология и ЭЭГ</h4><p>Без таламической синхронизации кора не входит в медленный сон: веретёна и К-комплексы исчезают, NREM распадается, REM-эпизоды фрагментированы и теряют атонию. Растормаживается гипоталамо-симпатическая ось — отсюда вегетативный шторм.</p><p>На ЭЭГ — дезорганизованный фон без нормальной архитектоники; на ФДГ-ПЭТ — глубокий гипометаболизм таламуса и поясной извилины. Дегенерация нижних олив добавляет мозжечковую атаксию.</p></section>
+            <section><h4>Клиническая картина и топическая диагностика</h4><p>Прогрессирующая бессонница, гипертермия, тахикардия, гипертензия, гипергидроз, онейроидный делирий, миоклонус и атаксия. Топический маркер — MD/AV-ядра таламуса, затем нижние оливы.</p><p>Диагноз подтверждают генетикой PRNP и ПЭТ; болезнь неуклонно летальна.</p></section>
+          </div>
+        </article>
+
+        <!-- D1-2 Narcolepsy -->
+        <article class="card path-card" data-model="narco">
+          <div class="path-head">
+            <div>
+              <div class="eyebrow">D1 · Сон · модель 2</div>
+              <h3>Нарколепсия 1 типа с катаплексией</h3>
+              <p class="kicker">Аутоиммунная гибель орексиновых нейронов и дестабилизация «флип-флоп» переключателя</p>
+            </div>
+            <span class="tag violet">HLA-DQB1*06:02 · орексин</span>
+          </div>
+          <p class="kicker" style="margin:2px 0 10px">3D: перифорникальный гипоталамус · голубое пятно · ядра шва · туберомамиллярное ядро · VLPO · сублатеродорсальное ядро · миндалина</p>
+          <div class="stage-grid">
+            <div>
+              <div class="v-toolbar">
+                <div class="seg" data-role="modes">
+                  <button type="button" data-mode="morph" class="on">Морфология</button>
+                  <button type="button" data-mode="tract">Тракты</button>
+                  <button type="button" data-mode="vasc">Перфузия</button>
+                </div>
+                <div class="seg" data-role="presets">
+                  <button type="button" data-preset="sag">Сагиттальный</button>
+                  <button type="button" data-preset="ax">Аксиальный</button>
+                  <button type="button" data-preset="front">Фронтальный</button>
+                </div>
+              </div>
+              <div class="viewer"><canvas class="v-canvas" height="320" aria-label="3D-модель: нарколепсия 1 типа"></canvas></div>
+              <div class="field">
+                <label>Стадия процесса <output>0%</output></label>
+                <input type="range" class="v-progress" min="0" max="100" step="1" value="0">
+              </div>
+              <div class="row">
+                <button type="button" class="btn small v-play">Анимировать прогрессирование</button>
+                <span class="tag v-stage">норма</span>
+              </div>
+              <p class="play-note">Тяните сцену мышью или пальцем · колесо — масштаб</p>
+            </div>
+            <div>
+              <div class="canvas-box"><canvas class="v-eeg" height="120" aria-label="ЭЭГ при нарколепсии"></canvas></div>
+              <div class="v-metrics">
+                <div class="stat"><span>Орексиновые нейроны</span><b data-metric="vol">100%</b></div>
+                <div class="stat"><span>Импульсы</span><b data-metric="pulse">—</b></div>
+                <div class="stat"><span>Ритм</span><b data-metric="rhythm">альфа</b></div>
+              </div>
+              <p class="kicker" style="margin-top:10px">ЭЭГ: на МСЛТ латентность засыпания &lt; 8 мин и SOREMP — провал из бета-бодрствования в REM в течение 15 минут.</p>
+            </div>
+          </div>
+          <div class="compare">
+            <table>
+              <thead><tr><th>Параметр</th><th>Физиологическая норма</th><th>Патофизиология</th></tr></thead>
+              <tbody>
+                <tr><th>Структура</th><td>Около 70 000 орексиновых нейронов латерального и заднего гипоталамуса; сохранные проекции к LC, шву, TMN, PPT и VLPO.</td><td>Гибель более 90% орексин-продуцирующих нейронов при сохранности соседних MCH-нейронов; перифорникальный узел угасает.</td></tr>
+                <tr><th>Нейрохимия</th><td>Орексин-A/B действует на G<sub>q</sub>-рецепторы OX<sub>1</sub>R и OX<sub>2</sub>R, стабилизирует бодрствование и тормозит REM-генератор.</td><td>Орексин-A в ликворе &lt; 110 пг/мл; снимается стабилизация «флип-флоп», VLPO и ствол начинают «дребезжать».</td></tr>
+                <tr><th>Электрофизиология</th><td>REM-латентность 70–90 мин, стабильный NREM, нормальная атония только в REM.</td><td>SOREMP, латентность &lt; 8 мин, неконтролируемые фазовые переходы; катаплексия с атонией при ясном сознании.</td></tr>
+                <tr><th>МРТ / ПЭТ</th><td>Структура и метаболизм гипоталамуса в норме.</td><td>МРТ обычно без изменений; ПЭТ/фМРТ — гипоактивация гипоталамуса и орексиновых цепей.</td></tr>
+                <tr><th>Клиника</th><td>Дневное бодрствование, ночной сон без катаплексии и сонного паралича.</td><td>Дневная сонливость, катаплексия, гипнагогические галлюцинации, сонный паралич, фрагментированный ночной сон.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="acad">
+            <section><h4>Анатомия и гистология в норме</h4><p>Орексиновые нейроны перифорникальной области латерального и заднего гипоталамуса проецируются в голубое пятно (NA), ядра шва (5-HT), туберомамиллярное ядро (гистамин), педункулопонтинное ядро (ACh) и VLPO. Орексин — «стабилизатор» бистабильного флип-флоп переключателя: VLPO и моноаминергические центры взаимно тормозят друг друга.</p></section>
+            <section><h4>Этиология и молекулярный патогенез</h4><p>Т-клеточно-опосредованная аутоиммунная деструкция орексинергических нейронов. 98% пациентов несут HLA-DQB1*06:02; обсуждается молекулярная мимикрия после гриппа H1N1 или Streptococcus pyogenes. Гибель &gt; 90% нейронов при сохранных MCH-нейронах, орексин-A в ликворе &lt; 110 пг/мл.</p></section>
+            <section><h4>Системная патофизиология и ЭЭГ</h4><p>Без орексина моноаминергические ядра не удерживают VLPO, а стволовой REM-генератор (SLD) не заторможен. Возникают SOREMP и нестабильные переходы. Патогенез катаплексии: эмоция активирует базолатеральную миндалину → глутаматергический SLD → вентромедиальная ретикулярная формация → глицин и ГАМК на α-мотонейроны → глубокая гиперполяризация и атония при сохранном сознании и дыхании.</p></section>
+            <section><h4>Клиническая картина и топическая диагностика</h4><p>Дневная сонливость, катаплексия, гипнагогические галлюцинации, сонный паралич. Топика — латеральный и задний гипоталамус с вовлечением стволовых REM-центров. Подтверждение — МСЛТ, полисомнография и низкий орексин-A в ликворе.</p></section>
+          </div>
+        </article>
+
+        <!-- D1-3 KLS -->
+        <article class="card path-card" data-model="kls">
+          <div class="path-head">
+            <div>
+              <div class="eyebrow">D1 · Сон · модель 3</div>
+              <h3>Синдром Клейне — Левина</h3>
+              <p class="kicker">Рецидивирующая диэнцефальная гиперсомния с обратимой дисфункцией таламуса и гипоталамуса</p>
+            </div>
+            <span class="tag amber">эпизоды · 1–3 недели</span>
+          </div>
+          <p class="kicker" style="margin:2px 0 10px">3D: медиальный таламус · вентромедиальное и паравентрикулярное ядра гипоталамуса · орбитофронтальная и дорсолатеральная префронтальная кора</p>
+          <div class="stage-grid">
+            <div>
+              <div class="v-toolbar">
+                <div class="seg" data-role="modes">
+                  <button type="button" data-mode="morph" class="on">Морфология</button>
+                  <button type="button" data-mode="tract">Тракты</button>
+                  <button type="button" data-mode="vasc">Перфузия</button>
+                </div>
+                <div class="seg" data-role="presets">
+                  <button type="button" data-preset="sag">Сагиттальный</button>
+                  <button type="button" data-preset="ax">Аксиальный</button>
+                  <button type="button" data-preset="front">Фронтальный</button>
+                </div>
+              </div>
+              <div class="viewer"><canvas class="v-canvas" height="320" aria-label="3D-модель: синдром Клейне — Левина"></canvas></div>
+              <div class="field">
+                <label>Стадия процесса <output>0%</output></label>
+                <input type="range" class="v-progress" min="0" max="100" step="1" value="0">
+              </div>
+              <div class="row">
+                <button type="button" class="btn small v-play">Анимировать прогрессирование</button>
+                <span class="tag v-stage">норма</span>
+              </div>
+              <p class="play-note">Тяните сцену мышью или пальцем · колесо — масштаб</p>
+            </div>
+            <div>
+              <div class="canvas-box"><canvas class="v-eeg" height="120" aria-label="ЭЭГ при синдроме Клейне — Левина"></canvas></div>
+              <div class="v-metrics">
+                <div class="stat"><span>Перфузия диэнцефалона</span><b data-metric="vol">100%</b></div>
+                <div class="stat"><span>Импульсы</span><b data-metric="pulse">—</b></div>
+                <div class="stat"><span>Ритм</span><b data-metric="rhythm">альфа</b></div>
+              </div>
+              <p class="kicker" style="margin-top:10px">ЭЭГ: диффузное замедление фона, пароксизмы генерализованной тета-активности 5–7 Гц, дефицит консолидированного N3. ОФЭКТ во время эпизода — двусторонняя гипоперфузия таламуса и фронто-темпоральной коры.</p>
+            </div>
+          </div>
+          <div class="compare">
+            <table>
+              <thead><tr><th>Параметр</th><th>Физиологическая норма</th><th>Патофизиология</th></tr></thead>
+              <tbody>
+                <tr><th>Структура</th><td>Медиальный таламус, ВМЯ/ПВЯ гипоталамуса и фронто-стриарные петли согласованы; объём и метаболизм в норме.</td><td>Транзиторная дисфункция без некроза: обратимые изменения таламуса, гипоталамуса и лобной коры, восстановление между эпизодами.</td></tr>
+                <tr><th>Нейрохимия</th><td>Сбалансированная дофаминергическая передача в стриатуме, нормальный гистамин и орексин.</td><td>Обсуждаются микроглиальная активация, нарушение дофаминовой трансмиссии и HLA-DQB1; нейромедиаторный дисбаланс диэнцефалона.</td></tr>
+                <tr><th>Электрофизиология</th><td>Альфа в покое, нормальные веретёна и дельта N3.</td><td>Диффузное замедление, пароксизмы тета 5–7 Гц, дефицит N3; сон до 18–20 ч в сутки в эпизоде.</td></tr>
+                <tr><th>МРТ / ПЭТ</th><td>Нормальная перфузия и метаболизм.</td><td>ОФЭКТ/ПЭТ во время эпизода — двусторонняя гипоперфузия таламуса и фронто-темпоральной коры; МРТ без очагов.</td></tr>
+                <tr><th>Клиника</th><td>Бодрствование днём, нормальный аппетит и поведение.</td><td>Гиперсомния 18–20 ч/сут 1–3 недели, дереализация и деперсонализация при пробуждении, гиперфагия, растормаживание влечений; полное восстановление между эпизодами.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="acad">
+            <section><h4>Анатомия и гистология в норме</h4><p>Диэнцефально-кортикальные сети связывают уровень корковой активации (интраламинарные ядра таламуса) с гомеостатическими драйвами гипоталамуса: центр насыщения в ВМЯ, центр голода в латеральном гипоталамусе. Орбитофронтальная кора даёт нисходящий тормозный контроль влечений.</p></section>
+            <section><h4>Этиология и молекулярный патогенез</h4><p>Транзиторная волнообразная нейровоспалительная и нейромедиаторная дисфункция диэнцефальных структур без необратимого некроза. Обсуждаются активация микроглии, нарушение дофаминергической трансмиссии в стриатуме и полиморфизмы HLA-DQB1. На 3D-модели — обратимое циклическое падение регионального кровотока в таламусе, гипоталамусе и лобной коре.</p></section>
+            <section><h4>Системная патофизиология и ЭЭГ</h4><p>Эпизод сопровождается двусторонней гипоперфузией таламуса и фронто-темпоральной коры. На ЭЭГ — диффузное замедление, пароксизмы генерализованной тета-активности 5–7 Гц и дефицит консолидированного дельта-сна. Патогенез обратим, поэтому межприступный период клинически нормален.</p></section>
+            <section><h4>Клиническая картина и топическая диагностика</h4><p>Триада: эпизоды гиперсомнии 18–20 ч/сут длительностью 1–3 недели с полным восстановлением; при пробуждении — дереализация и деперсонализация (дисфункция теменно-височных и таламических связей); компульсивная гиперфагия (выпадение центра насыщения ВМЯ) и растормаживание влечений (снижение торможения от ОФК).</p></section>
+          </div>
+        </article>
+
+      </div>
+
+<div class="dgroup" id="d2" role="tabpanel">
+
+        <!-- D2-1 Korsakoff -->
+        <article class="card path-card" data-model="kors">
+          <div class="path-head">
+            <div>
+              <div class="eyebrow">D2 · Память · модель 1</div>
+              <h3>Синдром Вернике — Корсакова</h3>
+              <p class="kicker">Диэнцефальная амнезия: разрыв круга Пейпеца, дефицит тиамина, фиксационная амнезия</p>
+            </div>
+            <span class="tag amber">тиамин B₁ · ТПФ</span>
+          </div>
+          <p class="kicker" style="margin:2px 0 10px">3D: гиппокамп → свод → сосцевидные тела → пучок Вик д'Азира → передние (AV/AM) и медиодорсальные (MD) ядра таламуса → поясная извилина + периакведуктальное серое вещество</p>
+          <div class="stage-grid">
+            <div>
+              <div class="v-toolbar">
+                <div class="seg" data-role="modes">
+                  <button type="button" data-mode="morph" class="on">Морфология</button>
+                  <button type="button" data-mode="tract">Тракты</button>
+                  <button type="button" data-mode="vasc">Перфузия</button>
+                </div>
+                <div class="seg" data-role="presets">
+                  <button type="button" data-preset="sag">Сагиттальный</button>
+                  <button type="button" data-preset="ax">Аксиальный</button>
+                  <button type="button" data-preset="front">Фронтальный</button>
+                </div>
+              </div>
+              <div class="viewer"><canvas class="v-canvas" height="320" aria-label="3D-модель: синдром Вернике — Корсакова"></canvas></div>
+              <div class="field">
+                <label>Стадия процесса <output>0%</output></label>
+                <input type="range" class="v-progress" min="0" max="100" step="1" value="0">
+              </div>
+              <div class="row">
+                <button type="button" class="btn small v-play">Анимировать прогрессирование</button>
+                <span class="tag v-stage">норма</span>
+              </div>
+              <p class="play-note">Тяните сцену мышью или пальцем · колесо — масштаб</p>
+            </div>
+            <div>
+              <div class="canvas-box"><canvas class="v-eeg" height="120" aria-label="ЭЭГ при синдроме Вернике — Корсакова"></canvas></div>
+              <div class="v-metrics">
+                <div class="stat"><span>Объём сосцевидных тел</span><b data-metric="vol">100%</b></div>
+                <div class="stat"><span>Импульсы</span><b data-metric="pulse">—</b></div>
+                <div class="stat"><span>Ритм</span><b data-metric="rhythm">тета</b></div>
+              </div>
+              <p class="kicker" style="margin-top:10px">ЭЭГ: при острой энцефалопатии Вернике — дезорганизация и замедление; в хронической фазе — диффузное замедление фона со снижением альфа.</p>
+            </div>
+          </div>
+          <div class="compare">
+            <table>
+              <thead><tr><th>Параметр</th><th>Физиологическая норма</th><th>Патофизиология</th></tr></thead>
+              <tbody>
+                <tr><th>Структура</th><td>Круг Пейпеца цел: гиппокамп, свод, сосцевидные тела, пучок Вик д'Азира, AV/MD таламуса, поясная извилина.</td><td>Сморщивание и геморрагический некроз сосцевидных тел, атрофия перивентрикулярных ядер таламуса, разрыв пучка Вик д'Азира.</td></tr>
+                <tr><th>Нейрохимия</th><td>Тиамин → ТПФ — кофермент пируватдегидрогеназы, α-кетоглутаратдегидрогеназы и транскетолазы; глутамат захватывается EAAT1/EAAT2.</td><td>Блокада трёх ферментов: падение АТФ, лактатацидоз, снижение EAAT1/EAAT2, глутаматная эксайтотоксичность через NMDA и перегрузка Ca²⁺.</td></tr>
+                <tr><th>Электрофизиология</th><td>Тета-синхронизация гиппокампа и переднего таламуса, нормальная консолидация.</td><td>Нарушение тета-синхронизации круга Пейпеца, замедление фона, блок перевода следа в неокортекс.</td></tr>
+                <tr><th>МРТ / ПЭТ</th><td>Нормальный сигнал и объём сосцевидных тел и таламуса.</td><td>FLAIR/DWI: симметричная гиперинтенсивность сосцевидных тел, медиального таламуса и области III желудочка.</td></tr>
+                <tr><th>Клиника</th><td>Запоминание новых событий, правильная ориентировка, конфабуляций нет.</td><td>Острая фаза: офтальмоплегия, атаксия, спутанность. Хроническая: тотальная фиксационная амнезия, конфабуляции, сохранная рабочая память.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="acad">
+            <section><h4>Анатомия и гистология в норме</h4><p>Круг Пейпеца: гиппокамп → свод → сосцевидные тела → мамиллоталамический пучок Вик д'Азира → передние (AV/AM) и медиодорсальные (MD) ядра таламуса → поясная извилина и периакведуктальное серое вещество. Эта петля обеспечивает циркуляцию возбуждения и тета-синхронизацию между гиппокампом и передним таламусом.</p><p>Она нужна для перевода следа из кратковременной памяти в неокортекс (системная консолидация) и для временного контекста событий.</p></section>
+            <section><h4>Этиология и молекулярный патогенез</h4><p>Острый или хронический дефицит тиамина истощает тиаминпирофосфат (ТПФ) и блокирует пируватдегидрогеназу, α-кетоглутаратдегидрогеназу (цикл Кребса) и транскетолазу (пентозофосфатный путь). Падает синтез АТФ, растёт лактат, нарушается обратный захват глутамата астроцитами (EAAT1/EAAT2).</p><p>Глутаматная эксайтотоксичность через NMDA-рецепторы перегружает нейроны Ca²⁺, разрушает гематоэнцефалический барьер, вызывает петехиальные кровоизлияния и геморрагический некроз с последующей атрофией сосцевидных тел и перивентрикулярных ядер таламуса.</p></section>
+            <section><h4>Системная патофизиология и ЭЭГ</h4><p>Страдает не хранение, а консолидация: рабочая память на 15–30 секунд интактна, но след не переходит в долговременную. Конфабуляции связаны с сочетанным поражением MD-таламуса и орбитофронтальных связей: мозг теряет мониторинг реальности и хронологическую фильтрацию ассоциаций.</p><p>На МРТ в режиме FLAIR/DWI видна симметричная гиперинтенсивность сосцевидных тел, медиального таламуса и зоны III желудочка.</p></section>
+            <section><h4>Клиническая картина и топическая диагностика</h4><p>Острая фаза — энцефалопатия Вернике: триада из офтальмоплегии (ядра III, IV, VI), мозжечковой атаксии и спутанности. Хроническая фаза — корсаковский психоз с тотальной антероградной амнезией.</p><p>Топика: диэнцефалон и круг Пейпеца, а не кора. Профилактика — тиамин до введения глюкозы у пациентов группы риска.</p></section>
+          </div>
+        </article>
+
+        <!-- D2-2 Alzheimer -->
+        <article class="card path-card" data-model="alz">
+          <div class="path-head">
+            <div>
+              <div class="eyebrow">D2 · Память · модель 2</div>
+              <h3>Болезнь Альцгеймера</h3>
+              <p class="kicker">Двойная протеинопатия: Aβ₄₂ и гиперфосфорилированный тау, гибель гиппокампальной LTP</p>
+            </div>
+            <span class="tag amber">Aβ₄₂ · тау · Braak</span>
+          </div>
+          <p class="kicker" style="margin:2px 0 10px">3D: энторинальная кора (слой II) · гиппокамп (зубчатая извилина, CA3, CA1) · перфорантный путь · базальное ядро Мейнерта · височно-теменная кора</p>
+          <div class="stage-grid">
+            <div>
+              <div class="v-toolbar">
+                <div class="seg" data-role="modes">
+                  <button type="button" data-mode="morph" class="on">Морфология</button>
+                  <button type="button" data-mode="tract">Тракты</button>
+                  <button type="button" data-mode="vasc">Перфузия</button>
+                </div>
+                <div class="seg" data-role="presets">
+                  <button type="button" data-preset="sag">Сагиттальный</button>
+                  <button type="button" data-preset="ax">Аксиальный</button>
+                  <button type="button" data-preset="front">Фронтальный</button>
+                </div>
+              </div>
+              <div class="viewer"><canvas class="v-canvas" height="320" aria-label="3D-модель: болезнь Альцгеймера"></canvas></div>
+              <div class="field">
+                <label>Стадия процесса <output>0%</output></label>
+                <input type="range" class="v-progress" min="0" max="100" step="1" value="0">
+              </div>
+              <div class="row">
+                <button type="button" class="btn small v-play">Анимировать прогрессирование</button>
+                <span class="tag v-stage">норма</span>
+              </div>
+              <p class="play-note">Тяните сцену мышью или пальцем · колесо — масштаб</p>
+            </div>
+            <div>
+              <div class="canvas-box"><canvas class="v-eeg" height="120" aria-label="ЭЭГ при болезни Альцгеймера"></canvas></div>
+              <div class="v-metrics">
+                <div class="stat"><span>Объём гиппокампа</span><b data-metric="vol">100%</b></div>
+                <div class="stat"><span>Импульсы</span><b data-metric="pulse">—</b></div>
+                <div class="stat"><span>Ритм</span><b data-metric="rhythm">альфа</b></div>
+              </div>
+              <p class="kicker" style="margin-top:10px">ЭЭГ: задний альфа замедляется и исчезает, растёт тета/дельта. МРТ: атрофия медиальных отделов височных долей, индекс MTA 3–4.</p>
+            </div>
+          </div>
+          <div class="compare">
+            <table>
+              <thead><tr><th>Параметр</th><th>Физиологическая норма</th><th>Патофизиология</th></tr></thead>
+              <tbody>
+                <tr><th>Структура</th><td>Энторинальная кора, зубчатая извилина, CA3/CA1 и перфорантный путь целы; ядро Мейнерта сохранно.</td><td>Атрофия гиппокампа с расширением височных рогов, истончение височно-теменной коры, гибель холинергических нейронов Мейнерта.</td></tr>
+                <tr><th>Нейрохимия</th><td>LTP: снятие Mg²⁺-блока NMDA, вход Ca²⁺, CaMKII, встраивание AMPA; ацетилхолин через M1 усиливает пластичность.</td><td>Олигомеры Aβ₄₂ подавляют LTP и усиливают LTD; тау отрывается от тубулина, микротрубочки деполимеризуются, транспорт блокируется.</td></tr>
+                <tr><th>Электрофизиология</th><td>Альфа 8–12 Гц сзади, нормальная реактивность, сохранная тета-синхронизация гиппокампа.</td><td>Замедление и исчезновение заднего альфа, диффузное преобладание тета и дельта-волн.</td></tr>
+                <tr><th>МРТ / ПЭТ</th><td>Нормальные объёмы гиппокампа, метаболизм височно-теменных зон в норме.</td><td>МРТ: атрофия медиальных отделов височных долей, MTA 3–4; ПЭТ: гипометаболизм височно-теменных зон, позитивный амилоидный ПЭТ.</td></tr>
+                <tr><th>Клиника</th><td>Свежая эпизодическая и семантическая память сохранны, речь и праксис в норме.</td><td>Закон Рибо: сначала свежая эпизодическая память, затем семантическая — агнозия, апраксия, амнестическая афазия при сохранных процедурных навыках на ранних стадиях.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="acad">
+            <section><h4>Анатомия и гистология в норме</h4><p>Перфорантный путь несёт мультимодальную информацию из неокортекса в гиппокамп. В синапсах Шаффера (CA3 → CA1) высокочастотная стимуляция снимает магниевый блок с NMDA-рецепторов, вызывает приток Ca²⁺, активацию CaMKII и фосфорилирование/экзоцитоз AMPA-рецепторов — молекулярная основа LTP.</p><p>Базальное ядро Мейнерта снабжает кору ацетилхолином (M1-рецепторы) и усиливает синаптическую пластичность.</p></section>
+            <section><h4>Этиология и молекулярный патогенез</h4><p>Амилоидный путь: APP разрезается β-секретазой (BACE1) и γ-секретазой до Aβ₄₂, который образует внеклеточные сенильные бляшки. Олигомеры Aβ₄₂ связываются с синаптическими рецепторами, вызывают эндоцитоз AMPA/NMDA и подавляют LTP, патологически усиливая LTD.</p><p>Тау-путь: GSK-3β и CDK5 гиперфосфорилируют тау, он отрывается от тубулина, микротрубочки деполимеризуются, аксональный транспорт блокируется, формируются нейрофибриллярные клубки (стадии Браака I–VI: от энторинальной коры к гиппокампу и неокортексу).</p></section>
+            <section><h4>Системная патофизиология и ЭЭГ</h4><p>Сначала ломается гиппокампальная LTP, поэтому страдает свежая эпизодическая память. Затем разрушаются корковые энграммы — утрата семантической памяти, агнозия, апраксия, амнестическая афазия; процедурные навыки держатся дольше.</p><p>ЭЭГ: замедление и исчезновение заднего альфа, диффузное преобладание тета и дельта. На МРТ — атрофия медиальных отделов височных долей (MTA 3–4).</p></section>
+            <section><h4>Клиническая картина и топическая диагностика</h4><p>Закон Рибо в действии: сначала выпадает свежая эпизодическая память, затем семантическая. Топика — энторинальная кора и гиппокамп, позже височно-теменная кора и базальное ядро Мейнерта.</p><p>Диагноз — нейропсихология, МРТ с волюметрией, ПЭТ и биомаркёры ликвора (Aβ₄₂, p-tau).</p></section>
+          </div>
+        </article>
+
+        <!-- D2-3 TGA -->
+        <article class="card path-card" data-model="tga">
+          <div class="path-head">
+            <div>
+              <div class="eyebrow">D2 · Память · модель 3</div>
+              <h3>Транзиторная глобальная амнезия</h3>
+              <p class="kicker">Обратимый блок консолидации на 4–12 часов: распространяющаяся депрессия в поле CA1</p>
+            </div>
+            <span class="tag violet">CA1 · 24–48 часов</span>
+          </div>
+          <p class="kicker" style="margin:2px 0 10px">3D: поле CA1 гиппокампа (сектор Зоммера) · коллатерали Шаффера · субикулум · энторинальная кора</p>
+          <div class="stage-grid">
+            <div>
+              <div class="v-toolbar">
+                <div class="seg" data-role="modes">
+                  <button type="button" data-mode="morph" class="on">Морфология</button>
+                  <button type="button" data-mode="tract">Тракты</button>
+                  <button type="button" data-mode="vasc">Перфузия</button>
+                </div>
+                <div class="seg" data-role="presets">
+                  <button type="button" data-preset="sag">Сагиттальный</button>
+                  <button type="button" data-preset="ax">Аксиальный</button>
+                  <button type="button" data-preset="front">Фронтальный</button>
+                </div>
+              </div>
+              <div class="viewer"><canvas class="v-canvas" height="320" aria-label="3D-модель: транзиторная глобальная амнезия"></canvas></div>
+              <div class="field">
+                <label>Стадия процесса <output>0%</output></label>
+                <input type="range" class="v-progress" min="0" max="100" step="1" value="0">
+              </div>
+              <div class="row">
+                <button type="button" class="btn small v-play">Анимировать прогрессирование</button>
+                <span class="tag v-stage">норма</span>
+              </div>
+              <p class="play-note">Тяните сцену мышью или пальцем · колесо — масштаб</p>
+            </div>
+            <div>
+              <div class="canvas-box"><canvas class="v-eeg" height="120" aria-label="ЭЭГ при транзиторной глобальной амнезии"></canvas></div>
+              <div class="v-metrics">
+                <div class="stat"><span>Функция CA1</span><b data-metric="vol">100%</b></div>
+                <div class="stat"><span>Импульсы</span><b data-metric="pulse">—</b></div>
+                <div class="stat"><span>Ритм</span><b data-metric="rhythm">альфа</b></div>
+              </div>
+              <p class="kicker" style="margin-top:10px">DWI через 24–48 ч: точечные гиперинтенсивные очаги 1–3 мм в латеральном отделе CA1; к 48 часам они обычно рассасываются.</p>
+            </div>
+          </div>
+          <div class="compare">
+            <table>
+              <thead><tr><th>Параметр</th><th>Физиологическая норма</th><th>Патофизиология</th></tr></thead>
+              <tbody>
+                <tr><th>Структура</th><td>Поле CA1, коллатерали Шаффера и субикулум целы; трисинаптическая петля работает.</td><td>Транзиторный цитотоксический отёк только в латеральном отделе CA1, без инфаркта и без гибели нейронов.</td></tr>
+                <tr><th>Нейрохимия</th><td>Высокая плотность NMDA-рецепторов и аэробный метаболизм CA1; глутамат и K⁺ в равновесии.</td><td>Запуск распространяющейся корковой депрессии: массивная деполяризация, выход K⁺, глутамат, осмотическое набухание астроцитов.</td></tr>
+                <tr><th>Электрофизиология</th><td>Нормальный альфа-фон и тета-синхронизация гиппокампа.</td><td>Кратковременное угнетение гиппокампальной активности; ЭЭГ часто без очаговой симптоматики.</td></tr>
+                <tr><th>МРТ / ПЭТ</th><td>DWI без ограничения диффузии в гиппокампе.</td><td>DWI 24–48 ч: точечные гиперинтенсивные очаги 1–3 мм в CA1, полностью рассасываются.</td></tr>
+                <tr><th>Клиника</th><td>События запоминаются, ориентация сохранена, digit span в норме.</td><td>Внезапный блок консолидации на 4–12 ч: повторяет вопросы, каждое новое событие стирается за 20–30 с; личность, речь и навыки сохранены; после эпизода — амнестическая лакуна.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="acad">
+            <section><h4>Анатомия и гистология в норме</h4><p>Пирамидные нейроны поля CA1 — финальный выходной компартмент трисинаптической петли гиппокампа: они передают обработанный сигнал через субикулум назад в энторинальную кору. Нейроны CA1 имеют максимальную плотность глутаматных NMDA-рецепторов и очень высокий уровень аэробного метаболизма.</p></section>
+            <section><h4>Этиология и молекулярный патогенез</h4><p>Триггер — холодная вода, проба Вальсальвы, резкий стресс. Растёт внутригрудное давление и возникает ретроградный венозный застой во внутренних яремных венах (часто при недостаточности клапанов), либо выброс катехоламинов и глутамата запускает распространяющуюся корковую депрессию (феномен Лео) в гиппокампе.</p><p>Массивная деполяризация нейронов и глии, выход K⁺, осмотическое набухание отростков астроцитов и нейронов — транзиторный цитотоксический отёк селективно в CA1 без необратимого инфаркта.</p></section>
+            <section><h4>Системная патофизиология и ЭЭГ</h4><p>На 3D-модели виден точечный очаг диффузионного ограничения 1–3 мм в латеральном отделе CA1 с полным рассасыванием к 24–48 часам. Блокируется именно консолидация: рабочая память, внимание и старые энграммы не страдают.</p><p>Поэтому digit span в норме, а каждое новое событие стирается через 20–30 секунд; пациент циклично повторяет одни и те же вопросы.</p></section>
+            <section><h4>Клиническая картина и топическая диагностика</h4><p>Внезапный блок консолидации на 4–12 часов. Личность, самоидентификация, внимание и сложные двигательные навыки (вождение) сохранены, но новые события не фиксируются. После приступа остаётся амнестическая лакуна на период эпизода.</p><p>Топика — поле CA1; подтверждение — DWI через 24–48 часов.</p></section>
+          </div>
+        </article>
+
+      </div>
+
+<div class="dgroup" id="d3" role="tabpanel">
+
+        <!-- D3-1 Neglect -->
+        <article class="card path-card" data-model="neglect">
+          <div class="path-head">
+            <div>
+              <div class="eyebrow">D3 · Внимание · модель 1</div>
+              <h3>Синдром одностороннего пространственного игнорирования</h3>
+              <p class="kicker">Правая нижняя теменная долька, TPJ и разрыв верхнего продольного пучка</p>
+            </div>
+            <span class="tag amber">СМА · правое полушарие</span>
+          </div>
+          <p class="kicker" style="margin:2px 0 10px">3D: нижняя теменная долька (BA 40/39) · височно-теменной узел (TPJ) · верхний продольный пучок (SLF II/III) · фронтальное глазодвигательное поле (FEF)</p>
+          <div class="stage-grid">
+            <div>
+              <div class="v-toolbar">
+                <div class="seg" data-role="modes">
+                  <button type="button" data-mode="morph" class="on">Морфология</button>
+                  <button type="button" data-mode="tract">Тракты</button>
+                  <button type="button" data-mode="vasc">Перфузия</button>
+                </div>
+                <div class="seg" data-role="presets">
+                  <button type="button" data-preset="sag">Сагиттальный</button>
+                  <button type="button" data-preset="ax">Аксиальный</button>
+                  <button type="button" data-preset="front">Фронтальный</button>
+                </div>
+              </div>
+              <div class="viewer"><canvas class="v-canvas" height="320" aria-label="3D-модель: синдром игнорирования"></canvas></div>
+              <div class="field">
+                <label>Стадия процесса <output>0%</output></label>
+                <input type="range" class="v-progress" min="0" max="100" step="1" value="0">
+              </div>
+              <div class="row">
+                <button type="button" class="btn small v-play">Анимировать прогрессирование</button>
+                <span class="tag v-stage">норма</span>
+              </div>
+              <p class="play-note">Тяните сцену мышью или пальцем · колесо — масштаб</p>
+            </div>
+            <div>
+              <div class="canvas-box"><canvas class="v-eeg" height="120" aria-label="ЭЭГ при синдроме игнорирования"></canvas></div>
+              <div class="v-metrics">
+                <div class="stat"><span>Зона перфузии</span><b data-metric="vol">100%</b></div>
+                <div class="stat"><span>Импульсы</span><b data-metric="pulse">—</b></div>
+                <div class="stat"><span>Ритм</span><b data-metric="rhythm">альфа</b></div>
+              </div>
+              <p class="kicker" style="margin-top:10px">ЭЭГ: очаговое замедление над правой гемисферой, снижение альфа; V1 и зрительные пути интактны, VEP в норме.</p>
+            </div>
+          </div>
+
+          <div class="clock-test interactive">
+            <div>
+              <h4>Мини-тест: рисование часов при неглекте</h4>
+              <p class="kicker" style="margin:0 0 10px">Кликайте по циферблату — каждая цифра от 1 до 12 встанет на место. Смотрите, куда их сдвигает «больной мозг»: все цифры сжимаются в правую половину, левая остаётся пустой.</p>
+              <div class="row">
+                <button type="button" class="btn small" id="d3-clock-reset">Сбросить</button>
+                <span class="tag" id="d3-clock-count">0 / 12</span>
+              </div>
+              <p class="kicker" id="d3-clock-msg" style="margin:10px 0 0">Поставьте первую цифру.</p>
+            </div>
+            <div class="clock-wrap">
+              <canvas id="d3-clock" height="320" aria-label="Тест рисования часов: цифры сдвигаются в правую половину"></canvas>
+            </div>
+          </div>
+
+          <div class="compare">
+            <table>
+              <thead><tr><th>Параметр</th><th>Физиологическая норма</th><th>Патофизиология</th></tr></thead>
+              <tbody>
+                <tr><th>Структура</th><td>Правая нижняя теменная долька (BA 40/39), TPJ и SLF II/III целы; дорсальная и вентральная сети внимания согласованы.</td><td>Некроз правой нижней теменной дольки и разрыв правого SLF; левая теменная кора расторможена и гипервозбудима.</td></tr>
+                <tr><th>Нейрохимия</th><td>Баланс норадреналина и ацетилхолина в системах пространственного внимания.</td><td>Потеря норадренергической модуляции справа, межполушарное расторможение левой гемисферы.</td></tr>
+                <tr><th>Электрофизиология</th><td>Симметричный альфа, нормальные VEP на стимулы с обеих сторон.</td><td>Очаговое замедление справа, ослабление ответов на левые стимулы, нарушение пространственных компонентов Р300.</td></tr>
+                <tr><th>МРТ / ПЭТ</th><td>Нормальная перфузия правой СМА и метаболизм теменной коры.</td><td>МРТ: инфаркт в бассейне нижней ветви правой СМА; ПЭТ/ОФЭКТ — гипоперфузия теменно-височной зоны.</td></tr>
+                <tr><th>Клиника</th><td>Оба полуполя воспринимаются, пациент не отрицает дефект.</td><td>Игнорирование левой половины тела и пространства, анозогнозия, угасание при двойной стимуляции, соматопарафрения; гемианопсии нет.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="acad">
+            <section><h4>Анатомия и гистология в норме</h4><p>Пространственное внимание обеспечивают две сети. Дорсальная (IPS + FEF) произвольно направляет «прожектор», вентральная (правый TPJ + вентральная лобная кора) перехватывает внимание на внезапные стимулы. Правая теменная кора контролирует вектор внимания обоих полуполей, левая — только контрлатерального правого.</p></section>
+            <section><h4>Этиология и молекулярный патогенез</h4><p>Ишемический инсульт в бассейне нижней ветви правой СМА вызывает некроз правой нижней теменной дольки и разрыв правого верхнего продольного пучка. Левая теменная кора остаётся некомпенсированной и гипервозбудимой и патологически притягивает вектор внимания в правое полупространство.</p></section>
+            <section><h4>Системная патофизиология и ЭЭГ</h4><p>Первичная зрительная кора и зрительные пути могут быть полностью сохранны — нет гемианопсии, VEP в норме. Но информация из левой половины пространства не проходит фильтрацию и не встраивается в схему тела и пространства: страдает и аллоцентрический, и эгоцентрический неглект.</p><p>На 3D-модели: очаг некроза в правой теменной доле и исчезновение левого конуса «прожектора внимания».</p></section>
+            <section><h4>Клиническая картина и топическая диагностика</h4><p>Пациент ест с одной стороны тарелки, бреет половину лица, не поворачивает голову влево и отрицает дефект. В тяжёлых случаях — соматопарафрения и отрицание принадлежности левой руки. Топика — правая нижняя теменная долька и TPJ.</p></section>
+          </div>
+        </article>
+
+        <!-- D3-2 Balint -->
+        <article class="card path-card" data-model="balint">
+          <div class="path-head">
+            <div>
+              <div class="eyebrow">D3 · Внимание · модель 2</div>
+              <h3>Синдром Балинта</h3>
+              <p class="kicker">Симультанагнозия, оптическая атаксия и окулярная апраксия при двустороннем поражении дорсального потока</p>
+            </div>
+            <span class="tag violet">BA 7/19 · watershed</span>
+          </div>
+          <p class="kicker" style="margin:2px 0 10px">3D: двусторонняя верхняя теменная долька (BA 7) · теменно-затылочный переход (BA 19) · дорсальный поток V1 → V2/V3 → V5/MT → задняя теменная кора → премоторная кора</p>
+          <div class="stage-grid">
+            <div>
+              <div class="v-toolbar">
+                <div class="seg" data-role="modes">
+                  <button type="button" data-mode="morph" class="on">Морфология</button>
+                  <button type="button" data-mode="tract">Тракты</button>
+                  <button type="button" data-mode="vasc">Перфузия</button>
+                </div>
+                <div class="seg" data-role="presets">
+                  <button type="button" data-preset="sag">Сагиттальный</button>
+                  <button type="button" data-preset="ax">Аксиальный</button>
+                  <button type="button" data-preset="front">Фронтальный</button>
+                </div>
+              </div>
+              <div class="viewer"><canvas class="v-canvas" height="320" aria-label="3D-модель: синдром Балинта"></canvas></div>
+              <div class="field">
+                <label>Стадия процесса <output>0%</output></label>
+                <input type="range" class="v-progress" min="0" max="100" step="1" value="0">
+              </div>
+              <div class="row">
+                <button type="button" class="btn small v-play">Анимировать прогрессирование</button>
+                <span class="tag v-stage">норма</span>
+              </div>
+              <p class="play-note">Тяните сцену мышью или пальцем · колесо — масштаб</p>
+            </div>
+            <div>
+              <div class="canvas-box"><canvas class="v-eeg" height="120" aria-label="ЭЭГ при синдроме Балинта"></canvas></div>
+              <div class="v-metrics">
+                <div class="stat"><span>Объём теменной коры</span><b data-metric="vol">100%</b></div>
+                <div class="stat"><span>Импульсы</span><b data-metric="pulse">—</b></div>
+                <div class="stat"><span>Ритм</span><b data-metric="rhythm">альфа</b></div>
+              </div>
+              <p class="kicker" style="margin-top:10px">ЭЭГ: диффузное замедление; зрительная кора и вентральный поток сохранены — предмет узнаётся, но сцена не собирается.</p>
+            </div>
+          </div>
+          <div class="compare">
+            <table>
+              <thead><tr><th>Параметр</th><th>Физиологическая норма</th><th>Патофизиология</th></tr></thead>
+              <tbody>
+                <tr><th>Структура</th><td>Верхняя теменная долька и теменно-затылочный переход с обеих сторон сохранены; дорсальный поток цел.</td><td>Двусторонние симметричные очаги в верхне-задних теменно-затылочных отделах; обрыв дорсальных пучков к премоторной коре.</td></tr>
+                <tr><th>Нейрохимия</th><td>Нормальный глутамат-ГАМК баланс в зрительно-теменных цепях.</td><td>Гибель нейронов дорсального потока при сохранном вентральном; нейромедиаторный дисбаланс локальный.</td></tr>
+                <tr><th>Электрофизиология</th><td>Нормальные зрительные вызванные потенциалы и альфа-ритм.</td><td>VEP могут быть в норме; страдает интеграция зрительных ответов и пространственное внимание.</td></tr>
+                <tr><th>МРТ / ПЭТ</th><td>Нормальные перфузия и метаболизм теменно-затылочных зон.</td><td>МРТ: двусторонние водораздельные инфаркты на границе СМА/ЗМА; при задней корковой атрофии — теменно-затылочная атрофия.</td></tr>
+                <tr><th>Клиника</th><td>Панорамное восприятие сцены, точный захват предмета, свободный перевод взгляда.</td><td>Триада: симультанагнозия, оптическая атаксия, окулярная апраксия; проприоцепция и узнавание предметов сохранены.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="acad">
+            <section><h4>Анатомия и гистология в норме</h4><p>Зрительная обработка разделена на два потока. Вентральный (V1 → нижняя височная кора) отвечает на вопрос «Что?», дорсальный (V1 → V2/V3 → V5/MT → задняя теменная кора) — «Где? / Как?». Дорсальный поток строит карту координат, удерживает несколько объектов в фокусе и переводит зрительные координаты в моторные программы премоторной коры.</p></section>
+            <section><h4>Этиология и молекулярный патогенез</h4><p>Двусторонний симметричный ишемический инфаркт «зон водораздела» на границе СМА и ЗМА при тяжёлой системной гипотензии или остановке кровообращения. Другой вариант — задняя корковая атрофия. Разрушаются оба дорсальных потока при сохранности вентрального.</p></section>
+            <section><h4>Системная патофизиология и ЭЭГ</h4><p>Вентральный поток способен опознать предмет, но дорсальный не строит карту отношений между объектами. Больной видит пламя спички, но не видит саму спичку и руку, которая её держит. При исчезновении одного объекта внимание мгновенно «переключается» на другой.</p><p>Оптическая атаксия — промахивание рукой под контролем зрения при сохранной проприоцепции; окулярная апраксия — «залипание взора» и невозможность перевести взгляд на периферический объект.</p></section>
+            <section><h4>Клиническая картина и топическая диагностика</h4><p>Классическая триада: симультанагнозия, оптическая атаксия, окулярная апраксия. До собственного носа с закрытыми глазами пациент дотрагивается точно, а до предмета под контролем зрения — грубо промахивается.</p><p>Топика — двусторонние BA 7 и BA 19; подтверждение — МРТ и нейропсихология.</p></section>
+          </div>
+        </article>
+
+        <!-- D3-3 Akinetic mutism -->
+        <article class="card path-card" data-model="mutism">
+          <div class="path-head">
+            <div>
+              <div class="eyebrow">D3 · Внимание · модель 3</div>
+              <h3>Акинетический мутизм</h3>
+              <p class="kicker">Деафферентация исполнительного внимания и воли при сохранной стволовой РАС</p>
+            </div>
+            <span class="tag amber">ПМА · артерия Першерона</span>
+          </div>
+          <p class="kicker" style="margin:2px 0 10px">3D: передняя поясная извилина (ACC, BA 24) · дополнительная моторная область (SMA) · медиальная префронтальная кора · ростральная РАС · парамедианный таламус · мезокортикальный путь VTA → ACC</p>
+          <div class="stage-grid">
+            <div>
+              <div class="v-toolbar">
+                <div class="seg" data-role="modes">
+                  <button type="button" data-mode="morph" class="on">Морфология</button>
+                  <button type="button" data-mode="tract">Тракты</button>
+                  <button type="button" data-mode="vasc">Перфузия</button>
+                </div>
+                <div class="seg" data-role="presets">
+                  <button type="button" data-preset="sag">Сагиттальный</button>
+                  <button type="button" data-preset="ax">Аксиальный</button>
+                  <button type="button" data-preset="front">Фронтальный</button>
+                </div>
+              </div>
+              <div class="viewer"><canvas class="v-canvas" height="320" aria-label="3D-модель: акинетический мутизм"></canvas></div>
+              <div class="field">
+                <label>Стадия процесса <output>0%</output></label>
+                <input type="range" class="v-progress" min="0" max="100" step="1" value="0">
+              </div>
+              <div class="row">
+                <button type="button" class="btn small v-play">Анимировать прогрессирование</button>
+                <span class="tag v-stage">норма</span>
+              </div>
+              <p class="play-note">Тяните сцену мышью или пальцем · колесо — масштаб</p>
+            </div>
+            <div>
+              <div class="canvas-box"><canvas class="v-eeg" height="120" aria-label="ЭЭГ при акинетическом мутизме"></canvas></div>
+              <div class="v-metrics">
+                <div class="stat"><span>Медиальная лобная кора</span><b data-metric="vol">100%</b></div>
+                <div class="stat"><span>Импульсы</span><b data-metric="pulse">—</b></div>
+                <div class="stat"><span>Ритм</span><b data-metric="rhythm">альфа</b></div>
+              </div>
+              <p class="kicker" style="margin-top:10px">ЭЭГ: диффузное замедление (тета/дельта) с преобладанием в лобных отведениях; реакция десинхронизации на сенсорные стимулы сохранена.</p>
+            </div>
+          </div>
+          <div class="compare">
+            <table>
+              <thead><tr><th>Параметр</th><th>Физиологическая норма</th><th>Патофизиология</th></tr></thead>
+              <tbody>
+                <tr><th>Структура</th><td>ACC, SMA и медиальная префронтальная кора целы; парамедианный таламус и VTA сохранны.</td><td>Двусторонний некроз медиальной поверхности лобных долей (ACC + SMA) или парамедианного таламуса; пирамидные пути и стволовая РАС целы.</td></tr>
+                <tr><th>Нейрохимия</th><td>Мезокортикальный дофамин VTA → ACC модулирует мотивацию и инициацию действия.</td><td>Деафферентация дофаминергических проекций VTA → ACC; салиентная сеть не передаёт сигнал значимости в моторные петли.</td></tr>
+                <tr><th>Электрофизиология</th><td>Нормальный альфа-фон, реактивность на стимулы, сохранная реакция десинхронизации.</td><td>Диффузное замедление тета/дельта с лобным преобладанием, но десинхронизация на внешние стимулы сохранена.</td></tr>
+                <tr><th>МРТ / ПЭТ</th><td>Нормальная перфузия бассейна ПМА и метаболизм медиальной лобной коры.</td><td>МРТ: двусторонние медиальные лобные инфаркты или парамедианные таламические инфаркты; ПЭТ — гипометаболизм ACC.</td></tr>
+                <tr><th>Клиника</th><td>Спонтанная речь, движения, эмоциональные реакции и ответ на боль.</td><td>Бодрствование с открытыми глазами, фиксация и плавное слежение, но нет спонтанных движений, речи, эмоций и ответа на боль.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="acad">
+            <section><h4>Анатомия и гистология в норме</h4><p>ACC — центральный узел салиентной сети и исполнительного контроля внимания. Она оценивает значимость стимулов и разрешает когнитивные конфликты (именно она активируется в тесте Струпа из части C), а мотивационный дофаминовый сигнал из VTA превращает в инициацию речи и движения через фронто-стриарно-паллидо-таламические петли.</p></section>
+            <section><h4>Этиология и молекулярный патогенез</h4><p>Двусторонний инфаркт в бассейне передних мозговых артерий — при спазме или тромбозе непарной ПМА, аневризме передней соединительной артерии — либо двусторонний парамедианный таламический инфаркт при окклюзии артерии Першерона. Некроз ACC и SMA и деафферентация дофаминовых проекций VTA → ACC.</p></section>
+            <section><h4>Системная патофизиология и ЭЭГ</h4><p>Критическое отличие от комы и вегетативного состояния: стволовая РАС и зрительная кора интактны. Пациент бодрствует с открытыми глазами, фиксирует взор и плавно следит за объектом, но контур исполнительного внимания и волевой инициации разрушен.</p><p>На ЭЭГ — диффузное замедление с лобным преобладанием, при этом реакция десинхронизации на сенсорные стимулы сохраняется.</p></section>
+            <section><h4>Клиническая картина и топическая диагностика</h4><p>Нет спонтанных движений, речи (мутизм), эмоциональных реакций и двигательного ответа на болевые раздражители, хотя пирамидные тракты и мотонейроны анатомически сохранны. Топика — медиальная лобная кора и парамедианный таламус.</p></section>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  <!-- =================== PART E =================== -->
+  <section class="part" id="part-e">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="eyebrow">Часть E · бонус</div>
+        <h2>Кафедра реанимации мозга</h2>
+        <p class="lead">Три мини-игры про ночь перед патфизом, синдром третьекурсника и переговоры со старостой. Правила игры — реальные: аденозин не исчезает от кофеина, LTP требует сна и повторения, а рабочая память держит 7±2 билета.</p>
+      </div>
+
+      <div class="subtabs" role="tablist" aria-label="Мини-игры части E">
+        <button type="button" role="tab" data-etab="e1" aria-selected="true">E1 · Ночь перед патфизом</button>
+        <button type="button" role="tab" data-etab="e2" aria-selected="false">E2 · Нейро-оракул</button>
+        <button type="button" role="tab" data-etab="e3" aria-selected="false">E3 · Щит Гиппократа</button>
+      </div>
+
+      <!-- E1 -->
+      <div class="egroup active" id="e1" role="tabpanel">
+        <article class="card">
+          <div class="path-head">
+            <div>
+              <div class="eyebrow">E1 · выживание</div>
+              <h3>Аденозиновый апокалипсис</h3>
+              <p class="kicker">00:00 → 08:00. Кофеин маскирует сонливость, но не останавливает синтез аденозина.</p>
+            </div>
+            <span class="tag amber" id="e1-phase">до старта</span>
+          </div>
+
+          <div class="surv-top">
+            <div>
+              <div class="clock-big" id="e1-clock">00:00</div>
+              <div class="kicker">виртуальное время</div>
+            </div>
+            <div>
+              <div class="meter"><i id="e1-night" style="width:0%"></i></div>
+              <div class="scale"><span>00:00</span><span>08:00 · экзамен</span></div>
+            </div>
+            <div class="row">
+              <button type="button" class="btn" id="e1-start">Начать ночь</button>
+              <button type="button" class="btn ghost small" id="e1-reset" hidden>Заново</button>
+            </div>
+          </div>
+
+          <div class="e-gauges">
+            <div class="e-gauge" id="e1-g-aden">
+              <div class="lbl"><span>Свободный аденозин</span><b><span data-v>5</span>%</b></div>
+              <div class="meter warm"><i></i></div>
+            </div>
+            <div class="e-gauge" id="e1-g-caf">
+              <div class="lbl"><span>Блокада A1 кофеином</span><b><span data-v>0</span>%</b></div>
+              <div class="meter"><i></i></div>
+            </div>
+            <div class="e-gauge" id="e1-g-ltp">
+              <div class="lbl"><span>LTP · билеты в CA1</span><b><span data-v>0</span>%</b></div>
+              <div class="meter"><i></i></div>
+            </div>
+            <div class="e-gauge" id="e1-g-drive">
+              <div class="lbl"><span>Драйв · кортизол</span><b><span data-v>35</span>%</b></div>
+              <div class="meter"><i></i></div>
+            </div>
+          </div>
+
+          <div class="e-actions" id="e1-actions">
+            <button type="button" class="btn eact" id="e1-esp">
+              <span>☕ Двойной эспрессо без сахара</span>
+              <small>+45% блокада A1 · +15% кортизол · +30 мин · откат через 2.5 ч</small>
+            </button>
+            <button type="button" class="btn eact" id="e1-nap">
+              <span>⚡ Power-nap на 20 мин</span>
+              <small>−22% аденозина · +20 мин · риск N3 при аденозине &gt; 70%</small>
+            </button>
+            <button type="button" class="btn eact" id="e1-reels">
+              <span>📱 Рилсы «на 5 минуточек»</span>
+              <small>+50 мин · +дофамин · −18% неконсолидированных билетов</small>
+            </button>
+            <button type="button" class="btn eact" id="e1-cram">
+              <span>🧠 Штурм конспекта</span>
+              <small>+22% LTP · +1 час · в циркадной яме 03:30–05:30 только +4%</small>
+            </button>
+            <button type="button" class="btn eact" id="e1-cold">
+              <span>🚿 Ледяная вода в лицо</span>
+              <small>+20% бодрости на 30 мин через locus coeruleus · +15 мин · аденозин не тронут</small>
+            </button>
+          </div>
+
+          <p class="play-note">Кнопки работают, только когда ночь идёт. Игра ставится на паузу, когда вы уходите с вкладки.</p>
+          <div class="e-log" id="e1-log" aria-live="polite"></div>
+          <div class="report" id="e1-report" hidden></div>
+        </article>
+      </div>
+
+      <!-- E2 -->
+      <div class="egroup" id="e2" role="tabpanel">
+        <article class="card">
+          <div class="path-head">
+            <div>
+              <div class="eyebrow">E2 · диагностика</div>
+              <h3>Доктор Хаус на минималках</h3>
+              <p class="kicker">Шесть вопросов, один «Нейро-оракул» и официальный эпикриз с печатью.</p>
+            </div>
+            <span class="tag violet">синдром третьекурсника</span>
+          </div>
+          <div id="e2-body"></div>
+          <div class="row" style="margin-top:14px">
+            <button type="button" class="btn ghost" id="e2-restart" hidden>Пройти заново</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- E3 -->
+      <div class="egroup" id="e3" role="tabpanel">
+        <article class="card">
+          <div class="path-head">
+            <div>
+              <div class="eyebrow">E3 · переговоры</div>
+              <h3>Щит Гиппократа</h3>
+              <p class="kicker">Перевод студенческого косяка на непробиваемый нейрофизиологический язык.</p>
+            </div>
+            <span class="tag amber">10 сценариев · 3 аудитории</span>
+          </div>
+
+          <div class="dd">
+            <label style="display:block">
+              <span class="kicker">Что случилось</span>
+              <select class="e-select" id="e3-scenario"></select>
+            </label>
+            <div>
+              <span class="kicker">Кому оправдываемся</span>
+              <div class="radio-row" id="e3-aud" style="margin-top:6px">
+                <button type="button" data-aud="prof" class="on">🎓 Преподавателю</button>
+                <button type="button" data-aud="star">📱 Старосте в чат</button>
+                <button type="button" data-aud="home">🏠 Маме и соседям</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:12px">
+            <label>Уровень пафоса</label>
+            <div class="radio-row" id="e3-level">
+              <button type="button" data-lvl="0">По существу</button>
+              <button type="button" data-lvl="1" class="on">Академично</button>
+              <button type="button" data-lvl="2">Максимальный пафос</button>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:12px">
+            <button type="button" class="btn" id="e3-gen">Сформулировать</button>
+            <button type="button" class="btn ghost" id="e3-again">Переформулировать</button>
+            <button type="button" class="btn ghost" id="e3-copy">Скопировать</button>
+            <span class="badge" id="e3-badge" hidden>✓ Скопировано — отправляй старосте!</span>
+          </div>
+
+          <div class="report" id="e3-out">
+            <p class="kicker" style="margin:0">Выберите сценарий и нажмите «Сформулировать».</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="glossary">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="eyebrow">Финал</div>
+        <h2>Глоссарий</h2>
+        <p class="lead">Термины урока — коротко и в том значении, в котором они здесь использованы.</p>
+      </div>
+      <div class="card glossary">
+        <dl>
+          <dt>Гомеостатическое давление сна (процесс S)</dt>
+          <dd>Нарастающая во время бодрствования склонность ко сну, связанная с накоплением аденозина. Тормозит возбуждающие нейроны через A1-рецепторы; во сне резко спадает.</dd>
+          <dt>Циркадный ритм (процесс C)</dt>
+          <dd>Внутренний ритм около 24 часов, задаваемый супрахиазматическим ядром гипоталамуса. Синхронизируется светом через сетчатку, меланопсин-содержащими ганглиозными клетками.</dd>
+          <dt>Модель двух процессов (Борбели)</dt>
+          <dd>Склонность ко сну определяется наложением процесса S и процесса C. Ночью сходятся высокое S и низкое C, днём — наоборот.</dd>
+          <dt>Супрахиазматическое ядро (SCN)</dt>
+          <dd>«Главные часы» организма в гипоталамусе; генерируют циркадный ритм и получают информацию об освещённости от сетчатки.</dd>
+          <dt>Гипнограмма</dt>
+          <dd>График глубины сна во времени за ночь: ступенчатая кривая со стадиями от бодрствования до N3 и эпизодами REM.</dd>
+          <dt>Сонные веретёна и К-комплексы</dt>
+          <dd>Маркеры стадии N2: короткие вспышки ритмичной активности ~12–14 Гц и резкие высокоамплитудные одиночные волны.</dd>
+          <dt>Медленноволновой сон (N3)</dt>
+          <dd>Глубокий сон с дельта-волнами; из него труднее всего разбудить. Способствует закреплению декларативной памяти.</dd>
+          <dt>REM-сон</dt>
+          <dd>«Парадоксальный» сон: ЭЭГ похожа на бодрствование, но есть быстрые движения глаз и мышечная атония. Здесь самые яркие сновидения.</dd>
+          <dt>Мышечная атония</dt>
+          <dd>Почти полное отключение тонуса скелетных мышц в REM (кроме дыхательных и глазных) из-за нисходящего торможения от ствола мозга.</dd>
+          <dt>Сенсорная память</dt>
+          <dd>Сверхкороткое хранилище: иконическая зрительная ~0,5 с, эхоическая слуховая 2–4 с; огромный объём, почти мгновенное стирание без внимания.</dd>
+          <dt>Рабочая память</dt>
+          <dd>Ограниченное хранилище (по Миллеру «7 ± 2», по современным данным ближе к 4 ± 1 для несвязанных единиц) на секунды без повторения.</dd>
+          <dt>LTP (долговременная потенциация)</dt>
+          <dd>Усиление синапса после сильной или повторной стимуляции: вход кальция через NMDA-рецепторы ведёт к встраиванию дополнительных AMPA-рецепторов.</dd>
+          <dt>Правило Хебба</dt>
+          <dd>«Нейроны, которые возбуждаются вместе, связываются вместе»: синхронная активность усиливает связь между нейронами.</dd>
+          <dt>Системная консолидация</dt>
+          <dd>Постепенный перенос следа памяти из гиппокампа в кору больших полушарий на протяжении недель и месяцев.</dd>
+          <dt>Кривая забывания Эббингауза</dt>
+          <dd>Экспоненциально спадающая доля удержанного материала; интервальные повторения делают спад более пологим.</dd>
+          <dt>Избирательное внимание</dt>
+          <dd>Выделение нужного сигнала на фоне помех; «эффект вечеринки» — пример работы этого механизма без сознательного усилия.</dd>
+          <dt>Устойчивое внимание</dt>
+          <dd>Длительное удержание концентрации на монотонной задаче; со временем снижается — эффект снижения бдительности.</dd>
+          <dt>Разделённое внимание</dt>
+          <dd>Слежение за несколькими задачами одновременно; физиологически это быстрое переключение с потерями эффективности.</dd>
+          <dt>РАС (ретикулярная активирующая система)</dt>
+          <dd>Структура ствола мозга, задающая общий уровень бодрствования и готовности коры принимать информацию.</dd>
+          <dt>Эффект Струпа</dt>
+          <dd>Замедление реакции и рост ошибок, когда значение слова конфликтует с цветом чернил: автоматическое чтение нужно подавлять.</dd>
+        </dl>
+        <div class="note todo" style="margin-top:18px"><b>TODO: уточнить у преподавателя.</b> В источнике торможение в REM описано как «гликин/ГАМК-ергическое»; на странице использован термин «глицинергическое». Нужно сверить формулировку.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>Внимание, память и сон · интерактивный урок · один файл, без внешних зависимостей</span>
+      <span>Хоткеи: <span class="kbd">1</span>–<span class="kbd">5</span> · <span class="kbd">Ctrl</span>+<span class="kbd">P</span> — версия для печати</span>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Быстрый переход по разделам">
+    <button type="button" data-goto="part-a" aria-current="true"><b>A</b><span>Сон</span></button>
+    <button type="button" data-goto="part-b"><b>B</b><span>Память</span></button>
+    <button type="button" data-goto="part-c"><b>C</b><span>Внимание</span></button>
+    <button type="button" data-goto="part-d"><b>D</b><span>Клиника</span></button>
+    <button type="button" data-goto="part-e"><b>E</b><span>Кафедра</span></button>
+    <button type="button" data-goto="glossary"><b>§</b><span>Словарь</span></button>
+  </nav>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
